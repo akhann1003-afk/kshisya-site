@@ -90,7 +90,7 @@ export default async function Page() {
       <div className="rg" tabIndex={0} aria-label="Відгуки гостей"><Go className="vid" url={r.reviewVideo} soon="Відео скоро зʼявиться"><Img p={r.reviewPhoto} w={800} /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12l9-6z" fill="currentColor" /></svg></i><span>{r.reviewVideoLabel}</span></Go>
         {r.reviews.map((v) => <blockquote key={v.author}><span className="av">{v.initials}</span><p>«{v.text}»</p><footer>{v.author}</footer></blockquote>)}</div></div></section>
 
-    <div className="roll" id="sink"><section className="pr pin" id="price"><div className="in"><div className="top"><h2 className="lab">вартість</h2><p className="sub">{r.priceNote}</p></div>
+    <section className="pr" id="price"><div className="in"><div className="top"><h2 className="lab">вартість</h2><p className="sub">{r.priceNote}</p></div>
       <ul className="pq" id="pq">{r.prices.map((p, i) => <li key={p.name}><header>{p.name.toUpperCase()}{p.badge && <em>{p.badge}</em>}</header><strong>{euro(p.price)}</strong><small>за особу · {r.duration}</small><p>{p.text}</p><a className={i === 1 ? 'btn s' : 'btn'} href="#form" data-room={`r${i}`}>Поїхали<i><I d={UP} /></i></a></li>)}</ul></div></section>
 
     <section className="fin" id="dive" style={{ padding: 0 }} aria-label="Занурення">
@@ -107,7 +107,7 @@ export default async function Page() {
         {r.prices.map((p, i) => <label className="op" key={p.name}><input type="radio" name="r" id={`r${i}`} value={p.name} defaultChecked={!i} /><span>{p.name}</span><small>{euro(p.price)}</small></label>)}</div></div></fieldset>
       <p className="er" id="eg" role="alert">Не вдалося надіслати заявку. Спробуйте ще раз трохи пізніше.</p>
       <button className="btn s" id="go"><span>Так, я хочу</span></button><small style={{ fontSize: 13 }}>Надсилаючи заявку, ви погоджуєтесь на обробку контактних даних.</small></form>
-      <div className="ok" role="status" tabIndex={-1} id="ok"><h2>Ти вже майже в океані.</h2><p>Заявку надіслано. Кшися відповість на вказаний контакт.</p></div></div></div></section></div>
+      <div className="ok" role="status" tabIndex={-1} id="ok"><h2>Ти вже майже в океані.</h2><p>Заявку надіслано. Кшися відповість на вказаний контакт.</p></div></div></div></section>
 
     <section className="fa" id="faq"><div className="in"><div className="l"><h2 className="lab">поширені запитання</h2><p>Не знайшли відповідь? Напишіть нам — <a href="#form" style={{ textDecoration: 'underline' }}>форма вище</a>.</p></div>
       <div id="fq">{faq.map((f, i) => <div className="fq" key={f.question}><button type="button" aria-expanded={!i} aria-controls={`q${i}`}>{f.question}<I d={PLUS} /></button><div className={i ? 'fold' : 'fold on'} id={`q${i}`}><div><p style={{ whiteSpace: 'pre-line' }}>{f.answer}</p></div></div></div>)}</div></div></section>

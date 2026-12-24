@@ -86,9 +86,9 @@ dialog{border:0;padding:0;background:none;max-width:min(1200px,94vw);max-height:
 .team{background:var(--page);padding-block:48px 80px}.tg div{background:var(--b600);color:#fff}.tg p{color:rgba(255,255,255,.85)}
 #house{padding-bottom:48px}.rev{background:var(--deep)}.rev .lk i,.av{background:var(--soft)}
 /* 48: вода вартості переходить у небо фіналу */
-.pr{padding-bottom:240px;background:linear-gradient(rgba(8,46,71,.35),rgba(8,46,71,.05) 60%,rgba(8,46,71,.15)),linear-gradient(rgba(8,46,71,.6),rgba(8,46,71,.45) 28%,rgba(8,46,71,.1) 70%,rgba(8,46,71,.1)),url(/img/water.jpg) 50% 50%/cover}
+.pr{padding-bottom:240px;background:linear-gradient(rgba(47,97,134,0) 0%,rgba(47,97,134,0.005) 8.3%,rgba(48,98,135,0.035) 16.7%,rgba(49,99,136,0.104) 25%,rgba(51,100,137,0.21) 33.3%,rgba(53,103,139,0.347) 41.7%,rgba(56,105,142,0.5) 50%,rgba(58,107,144,0.653) 58.3%,rgba(60,110,146,0.79) 66.7%,rgba(62,111,147,0.896) 75%,rgba(63,112,148,0.965) 83.3%,rgba(64,113,149,0.995) 91.7%,rgba(64,113,149,1) 100%) 0 100%/100% 400px no-repeat,linear-gradient(rgba(8,46,71,.35),rgba(8,46,71,.05) 60%,rgba(8,46,71,.15)),linear-gradient(rgba(8,46,71,.6),rgba(8,46,71,.45) 28%,rgba(8,46,71,.1) 70%,rgba(8,46,71,.1)),url(/img/water.jpg) 50% 50%/cover}
 .pq li{background:rgba(255,255,255,.7);backdrop-filter:blur(14px)}.pq li:nth-child(2){background:var(--b800)}.pq .btn:not(.s){background:var(--b900)}.pq .btn:not(.s):hover{background:var(--brand)}
-@media(max-width:1000px){.pr{padding-bottom:180px}}@media(max-width:700px){.pr{background-position:0 0,0 0,34% 50%}}
+@media(max-width:1000px){.pr{padding-bottom:180px}}@media(max-width:700px){.pr{background-position:0 100%,0 0,0 0,34% 50%;background-size:100% 340px,auto,auto,cover}}
 #go{justify-content:center;padding-inline:22px}
 .fa{padding-top:var(--sec)}#way{padding-block:28px 16px}@media(max-width:900px){#way{padding-block:0 8px}}.ft{background:var(--b900)}
 .rg blockquote{justify-content:flex-start}.rg footer{margin-top:auto}
@@ -108,15 +108,14 @@ dialog button{display:grid;place-items:center;width:48px;height:48px;min-height:
 .hero .hr{opacity:calc(1 - var(--o)*.85)}
 /* ФІНАЛ: одне фото, розрізане по лінії води (final-surface.jpg + final-depth.webp, лінія на 31.9 % висоти) */
 .fin{--p:0;--pw:max(100vw,1214px);--wl:calc(var(--pw)*.5382);position:relative;z-index:1;background:#011628;color:#fff}
-.fin::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:calc(100% - 1px);height:calc(300px + var(--o)*160px);pointer-events:none;background:linear-gradient(rgba(47,97,134,0) 0%,rgba(47,97,134,0.005) 8.3%,rgba(48,98,135,0.035) 16.7%,rgba(49,99,136,0.104) 25%,rgba(51,100,137,0.21) 33.3%,rgba(53,103,139,0.347) 41.7%,rgba(56,105,142,0.5) 50%,rgba(58,107,144,0.653) 58.3%,rgba(60,110,146,0.79) 66.7%,rgba(62,111,147,0.896) 75%,rgba(63,112,148,0.965) 83.3%,rgba(64,113,149,0.995) 91.7%,rgba(64,113,149,1) 100%)}
 .surf{position:sticky;top:min(0px,calc(100svh - var(--wl) - 60px));height:calc(var(--wl) + 60px);overflow:hidden}.sf{position:absolute;inset:0;background:url(/img/final-surface.jpg) 61% 0/var(--pw) auto no-repeat}
-.sf::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--pw)*.42);background:linear-gradient(rgba(10,61,93,.55) 50%,rgba(10,61,93,.52) 60%,rgba(10,61,93,.4) 69%,rgba(10,61,93,.22) 78%,rgba(10,61,93,.07) 89%,rgba(10,61,93,0))}
+.sf::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--pw)*.42);background:linear-gradient(rgba(64,113,149,1.000) 0.0%,rgba(64,113,149,0.995) 8.3%,rgba(64,113,149,0.964) 16.7%,rgba(64,113,149,0.896) 25.0%,rgba(64,113,149,0.790) 33.3%,rgba(64,113,149,0.653) 41.7%,rgba(64,113,149,0.500) 50.0%,rgba(64,113,149,0.347) 58.3%,rgba(64,113,149,0.210) 66.7%,rgba(64,113,149,0.104) 75.0%,rgba(64,113,149,0.036) 83.3%,rgba(64,113,149,0.005) 91.7%,rgba(64,113,149,0.000) 100.0%) 0 0/100% 62% no-repeat,linear-gradient(rgba(10,61,93,.55) 50%,rgba(10,61,93,.52) 60%,rgba(10,61,93,.4) 69%,rgba(10,61,93,.22) 78%,rgba(10,61,93,.07) 89%,rgba(10,61,93,0))}
 .sf::after{content:"";position:absolute;inset:0;background:var(--b900);opacity:calc(var(--p)*.45)}
 .deep{position:relative;z-index:1;margin-top:-60px;padding:calc(var(--pw)*.35) var(--pad) 140px}
 .deep::after{content:"";position:absolute;inset:0;z-index:-1;background:url(/img/final-depth.webp) 61% 0/var(--pw) auto no-repeat,linear-gradient(#011628,#011628) 0 100%/100% calc(100% - 400px) no-repeat}
 .deep::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:calc(100% - var(--pw)*.045);height:calc(var(--pw)*.13);pointer-events:none;opacity:min(1,calc(var(--p)*3));background:linear-gradient(rgba(61,134,172,0) 0%,rgba(61,134,172,0.004) 8.3%,rgba(60,134,172,0.03) 16.7%,rgba(59,133,171,0.088) 25%,rgba(57,132,170,0.178) 33.3%,rgba(54,131,169,0.295) 41.7%,rgba(52,129,167,0.425) 50%,rgba(49,127,165,0.555) 58.3%,rgba(46,126,164,0.672) 66.7%,rgba(44,125,163,0.762) 75%,rgba(43,124,162,0.82) 83.3%,rgba(42,124,162,0.846) 91.7%,rgba(42,124,162,0.85) 100%)}
 .deep .fs{padding:0;scroll-margin-top:72px}
-@media(max-width:900px){.fin::before{height:calc(230px + var(--o)*110px)}.say{top:88px}.say p{margin:24px 0}.say small{font-size:14px}.deep{padding:335px var(--pad) 96px}}
+@media(max-width:900px){.say{top:88px}.say p{margin:24px 0}.say small{font-size:14px}.deep{padding:335px var(--pad) 96px}}
 @media(prefers-reduced-motion:reduce){.pin,.surf{position:relative;top:0}.say,.hero .hr{opacity:1;transform:none}.sf::after,.deep::before{display:none}}
 /* Фони з v7: дача й дорога на синьому, відгуки на світлому */
 #house,#way{background:var(--b700);color:#fff}#house .hn,#way .sub{color:rgba(255,255,255,.85)}#house .lk i{background:var(--soft)}

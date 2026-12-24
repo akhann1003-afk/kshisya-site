@@ -25,7 +25,7 @@ $('pq').onclick=e=>{const a=e.target.closest('[data-room]');if(a){const r=$(a.da
 // маршрути й FAQ
 const fold=root=>root.addEventListener('click',e=>{const b=e.target.closest('[aria-controls]');if(!b||!root.contains(b))return;const o=b.getAttribute('aria-expanded')!=='true';root.querySelectorAll('[aria-controls]').forEach(x=>{const y=x===b&&o;x.setAttribute('aria-expanded',y);$(x.getAttribute('aria-controls')).classList.toggle('on',y);})});fold($('wg'));fold($('fq'));
 // занурення
-const dv=$('dive'),rolls=[[$('top'),$('about')],[$('sink'),dv]];
+const dv=$('dive'),rolls=[[$('top'),$('about')]];
 for(const e of document.querySelectorAll('.pin'))new ResizeObserver(()=>e.style.setProperty('--h',e.offsetHeight+'px')).observe(e);
 const cl=v=>Math.min(1,Math.max(0,v)).toFixed(3);let tick=0;
 const dive=()=>{tick=0;const vh=innerHeight;for(const [w,n] of rolls)w.style.setProperty('--o',cl((vh-n.getBoundingClientRect().top)/(vh*.6)));const r=dv.getBoundingClientRect();dv.style.setProperty('--p',cl(-r.top/(vh*.7)))};
