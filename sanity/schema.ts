@@ -30,7 +30,7 @@ const retreat = defineType({
     { name: 'mood', title: 'Команда, вайб, дача' }, { name: 'trust', title: 'Відгуки й питання' }, { name: 'end', title: 'Дорога, фінал, інші' },
   ],
   fields: [
-    list('dates', 'Дати заїздів', 'date', [
+    list('dates', 'Дати заїздів', 'tripDate', [
       str('label', 'Дати', { validation: need, description: 'Словами, як на сайті: 6–13 червня' }),
       str('status', 'Місця', { validation: need, initialValue: 'available', options: { layout: 'radio', list: [{ title: 'є місця', value: 'available' }, { title: 'мало місць', value: 'few' }, { title: 'місць немає', value: 'soldout' }] } }),
     ], { select: { title: 'label', s: 'status' }, prepare: ({ title, s }: any) => ({ title, subtitle: s === 'soldout' ? 'місць немає' : s === 'few' ? 'мало місць' : 'є місця' }) },
@@ -73,7 +73,7 @@ const retreat = defineType({
   ],
   initialValue: () => ({
     ...france, heroPhoto: ph(france.heroPhoto), aboutPhoto: ph(france.aboutPhoto), reviewPhoto: ph(france.reviewPhoto), finalPhoto: ph(france.finalPhoto),
-    dates: keyed(france.dates, 'date'), prices: keyed(france.prices, 'price'), facts: keyed(france.facts, 'fact'), days: keyed(france.days, 'day'), coaches: keyed(france.coaches, 'coach'),
+    dates: keyed(france.dates, 'tripDate'), prices: keyed(france.prices, 'price'), facts: keyed(france.facts, 'fact'), days: keyed(france.days, 'day'), coaches: keyed(france.coaches, 'coach'),
     vibe: keyed(france.vibe, 'vibeItem'), house: keyed(france.house, 'photo'), reviews: keyed(france.reviews, 'review'), faq: keyed(france.faq, 'faqItem'), routes: keyed(france.routes, 'route'),
     links: keyed(france.links, 'usefulLink'), others: keyed(france.others, 'other'),
   }),
