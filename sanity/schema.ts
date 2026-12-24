@@ -67,7 +67,7 @@ const retreat = defineType({
     str('wayNote', 'Як дістатися: примітка', { group: 'end' }),
     list('routes', 'Маршрути', 'route', [str('title', 'Назва', { validation: need }), str('note', 'Коротко'), defineField({ name: 'steps', title: 'Кроки', type: 'array', of: [{ type: 'string' }] })], { select: { title: 'title', subtitle: 'note' } }, { group: 'end' }),
     list('links', 'Корисні посилання', 'usefulLink', [str('title', 'Назва', { validation: need }), link('url', 'Адреса')], { select: { title: 'title', subtitle: 'url' } }, { group: 'end' }),
-    txt('finalTitle', 'Фінал: велика фраза', { group: 'end', rows: 2 }), str('finalText', 'Фінал: речення', { group: 'end' }), img('finalPhoto', 'Фінал: фото', { group: 'end' }),
+    txt('finalTitle', 'Фінал: велика фраза', { group: 'end', rows: 2 }), str('finalText', 'Фінал: речення', { group: 'end' }), img('finalPhoto', 'Фінал: фото', { group: 'end', hidden: true }),
     list('others', 'Інші напрямки', 'other', [str('title', 'Назва', { validation: need }), str('text', 'Речення'), str('info', 'Дати й ціна'), link('url', 'Адреса сторінки'), img('photo', 'Фото')], { select: { title: 'title', subtitle: 'info', media: 'photo.image' } }, { group: 'end' }),
   ],
   initialValue: () => ({

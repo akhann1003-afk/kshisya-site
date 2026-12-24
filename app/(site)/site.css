@@ -64,13 +64,8 @@ dialog{border:0;padding:0;background:none;max-width:min(1200px,94vw);max-height:
 @media(max-width:900px){.wg{grid-template-columns:minmax(0,1fr)}}
 .fa{padding-top:0}.fa .in{display:grid;grid-template-columns:400px minmax(0,800px);gap:80px}.fa .l p{color:var(--mute);margin-top:24px;max-width:300px}.fq{border-bottom:1px solid var(--line)}.fq button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;padding:20px 0;font-size:18px;font-weight:500;line-height:1.4;min-height:62px}.fq button svg{flex:none}.fq [aria-expanded=true] svg{transform:rotate(45deg)}.fq .fold p{padding:0 48px 28px 0;color:var(--mute)}
 @media(max-width:1000px){.fa .in{grid-template-columns:minmax(0,1fr);gap:24px}.fa .l p{margin-top:12px;max-width:none}.fq .fold p{padding-right:0}}
-.dive{height:200vh;padding:0;position:relative;background:var(--deep)}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;--p:0}
-.stage>img{position:absolute;inset:0;height:112%;object-position:52% 50%;transform:translateY(calc(var(--p)*-40%))}.stage::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(5,24,41,.3)}
-.water{position:absolute;z-index:2;left:0;right:0;top:0;height:170%;transform:translateY(calc(48% - var(--p)*66%));background:linear-gradient(rgba(10,61,93,0),rgba(10,61,93,.92) 16%,var(--deep) 28%)}
-.glow{position:absolute;z-index:3;left:5%;width:90%;top:-30%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(155,195,227,.6),transparent);opacity:var(--p)}
-
-.say{position:absolute;z-index:4;left:20px;right:20px;top:12%;text-align:center;opacity:calc(1 - var(--p)*2.2);transform:translateY(calc(var(--p)*-120px))}.say h2{font-size:clamp(40px,5vw,72px);line-height:1.08}.say p{font-size:18px;font-weight:500;margin:20px 0}.say small{font-size:13px;font-weight:500}
-.fs{background:linear-gradient(var(--deep),var(--b900));color:#fff;padding-top:24px;position:relative;margin-top:-50vh;z-index:5;background-clip:padding-box}.fs::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18vh;background:linear-gradient(transparent,var(--deep));pointer-events:none}
+.say{position:absolute;z-index:2;left:20px;right:20px;top:112px;text-align:center;opacity:calc(1 - var(--p)*1.5);transform:translateY(calc(var(--p)*-48px))}.say h2{font-size:clamp(40px,5vw,72px);line-height:1}.say p{font-size:18px;font-weight:500;margin:24px 0}.say small{font-size:16px;font-weight:500}
+.fs{color:#fff}
 .fs form,.ok{max-width:520px;margin:auto;display:grid;gap:22px}.fs input[type=text]{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.55);color:#fff;font:inherit;font-size:16px;padding:10px 0 12px;border-radius:0}.fs input::placeholder{color:rgba(255,255,255,.78)}.fs input[type=text]:focus{outline:0;border-color:#fff;box-shadow:0 1px #fff}.fs .bad input{border-color:#ffb8a3}
 .er{display:none;color:#ffb8a3;font-size:13px;font-weight:500;margin-top:8px}.bad .er{display:block}.fs fieldset{border:0;margin:0;padding:0}.fs legend,.fs label.t{font-weight:500;padding:0;display:block}
 .sel{position:relative}.sel>button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;border-bottom:1px solid rgba(255,255,255,.55)}.sel>button svg{transition:transform .3s}.sel [aria-expanded=true] svg{transform:rotate(180deg)}.sel .fold>div{background:rgba(255,255,255,.1);border-radius:16px;margin-top:8px}.fold:not(.on)>div{margin-top:0!important}
@@ -84,14 +79,14 @@ dialog{border:0;padding:0;background:none;max-width:min(1200px,94vw);max-height:
 .toast{position:fixed;z-index:60;left:50%;bottom:86px;transform:translate(-50%,16px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 /* v6: ручні правки й коментарі Аміни, вечір 24.12 */
 /* 43: перший екран стоїть, «про ретрит» накочується з градієнтом */
-.hero{position:sticky;top:0;min-height:min(1020px,100svh);padding-bottom:168px}.intro{position:relative;z-index:1;background:var(--page);padding-block:120px}
-.intro::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(150px + var(--o,0)*190px);pointer-events:none;background:linear-gradient(rgba(241,241,239,0),rgba(241,241,239,.3) 25%,rgba(241,241,239,.62) 52%,rgba(241,241,239,.88) 80%,#f1f1ef)}
-@media(max-width:1180px){nav ul{display:none}.burg{display:grid}}@media(max-width:900px){.hero{min-height:min(910px,100svh);padding-bottom:128px}.intro{padding-block:40px 64px}.intro::before{height:calc(110px + var(--o,0)*150px)}}
+.hero{min-height:min(1020px,100svh);padding-bottom:168px}.intro{position:relative;z-index:1;background:linear-gradient(rgba(216,233,240,1) 0%,rgba(216,233,240,1) 12.5%,rgba(219,234,240,1) 25%,rgba(223,235,240,1) 37.5%,rgba(228,237,240,1) 50%,rgba(234,239,239,1) 62.5%,rgba(238,240,239,1) 75%,rgba(241,241,239,1) 87.5%,rgba(241,241,239,1) 100%);padding-block:120px}
+.intro::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(210px + var(--o,0)*190px);pointer-events:none;background:linear-gradient(rgba(111,166,200,0) 0%,rgba(112,166,200,0.005) 8.3%,rgba(115,168,201,0.035) 16.7%,rgba(122,173,204,0.104) 25%,rgba(133,180,208,0.21) 33.3%,rgba(147,189,214,0.347) 41.7%,rgba(164,200,220,0.5) 50%,rgba(180,210,226,0.653) 58.3%,rgba(194,219,232,0.79) 66.7%,rgba(205,226,236,0.896) 75%,rgba(212,231,239,0.965) 83.3%,rgba(215,233,240,0.995) 91.7%,rgba(216,233,240,1) 100%)}
+@media(max-width:1180px){nav ul{display:none}.burg{display:grid}}@media(max-width:900px){.hero{min-height:min(910px,100svh);padding-bottom:128px}.intro{padding-block:40px 64px}.intro::before{height:calc(170px + var(--o,0)*130px)}}
 .wl button{border:0}
 .team{background:var(--page);padding-block:48px 80px}.tg div{background:var(--b600);color:#fff}.tg p{color:rgba(255,255,255,.85)}
 #house{padding-bottom:48px}.rev{background:var(--deep)}.rev .lk i,.av{background:var(--soft)}
 /* 48: вода вартості переходить у небо фіналу */
-.pr{padding-bottom:240px;background:linear-gradient(rgba(97,133,160,0) calc(100% - 330px),rgba(97,133,160,.45) calc(100% - 200px),rgba(97,133,160,.85) calc(100% - 70px),#6185a0),linear-gradient(rgba(8,46,71,.7),rgba(8,46,71,.5) 28%,rgba(8,46,71,.3)),var(--water) center 70%/cover}
+.pr{padding-bottom:240px;background:linear-gradient(rgba(8,46,71,.7),rgba(8,46,71,.5) 28%,rgba(8,46,71,.3)),var(--water) center 70%/cover}
 .pq li{background:rgba(255,255,255,.7);backdrop-filter:blur(14px)}.pq li:nth-child(2){background:var(--b800)}.pq .btn:not(.s){background:var(--b900)}.pq .btn:not(.s):hover{background:var(--brand)}
 @media(max-width:1000px){.pr{padding-bottom:180px}}
 #go{justify-content:center;padding-inline:22px}
@@ -108,3 +103,18 @@ dialog button{display:grid;place-items:center;width:48px;height:48px;min-height:
 .chips a{background:#fff;border-radius:999px;padding:11px 16px;font-size:13px;font-weight:500;min-height:44px;display:flex;align-items:center}.chips a:hover{background:var(--aqua)}
 .rq[open]{display:block;width:min(560px,92vw);height:fit-content;max-height:85vh;margin:auto;background:#fff;color:var(--ink);border-radius:24px;padding:40px 32px;overflow:auto}.rq h2{font-size:24px;font-weight:500;margin-bottom:16px}.rq p{white-space:pre-line;overflow-wrap:anywhere}.rq button{position:absolute;top:16px;right:16px;background:var(--mist)}.rq button:hover{background:var(--aqua)}
 @media(scripting:none){.rv{opacity:1;transform:none}.fold{grid-template-rows:1fr;visibility:visible}}
+/* НАГОРТАННЯ: попередній блок стоїть, наступний наїжджає знизу з градієнтом. --h ставить site.js, вищий за екран блок спершу догортується до низу */
+.roll{position:relative;--o:0}.pin{position:sticky;top:min(0px,calc(100svh - var(--h,0px)))}
+.hero .hr{opacity:calc(1 - var(--o)*.85)}
+/* ФІНАЛ: одне фото, розрізане по лінії води (final-surface.jpg + final-depth.webp, лінія на 31.9 % висоти) */
+.fin{--p:0;--pw:max(100vw,1214px);--wl:calc(var(--pw)*.5382);position:relative;z-index:1;background:#011628;color:#fff}
+.fin::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:calc(100% - 1px);height:calc(300px + var(--o)*160px);pointer-events:none;background:linear-gradient(rgba(47,97,134,0) 0%,rgba(47,97,134,0.005) 8.3%,rgba(48,98,135,0.035) 16.7%,rgba(49,99,136,0.104) 25%,rgba(51,100,137,0.21) 33.3%,rgba(53,103,139,0.347) 41.7%,rgba(56,105,142,0.5) 50%,rgba(58,107,144,0.653) 58.3%,rgba(60,110,146,0.79) 66.7%,rgba(62,111,147,0.896) 75%,rgba(63,112,148,0.965) 83.3%,rgba(64,113,149,0.995) 91.7%,rgba(64,113,149,1) 100%)}
+.surf{position:sticky;top:min(0px,calc(100svh - var(--wl) - 60px));height:calc(var(--wl) + 60px);overflow:hidden}.sf{position:absolute;inset:0;background:url(/img/final-surface.jpg) 61% 0/var(--pw) auto no-repeat}
+.sf::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--pw)*.42);background:linear-gradient(rgba(10,61,93,.55) 50%,rgba(10,61,93,.52) 60%,rgba(10,61,93,.4) 69%,rgba(10,61,93,.22) 78%,rgba(10,61,93,.07) 89%,rgba(10,61,93,0))}
+.sf::after{content:"";position:absolute;inset:0;background:var(--b900);opacity:calc(var(--p)*.45)}
+.deep{position:relative;z-index:1;margin-top:-60px;padding:calc(var(--pw)*.35) var(--pad) 140px}
+.deep::after{content:"";position:absolute;inset:0;z-index:-1;background:url(/img/final-depth.webp) 61% 0/var(--pw) auto no-repeat,linear-gradient(#011628,#011628) 0 100%/100% calc(100% - 400px) no-repeat}
+.deep::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:calc(100% - var(--pw)*.045);height:calc(var(--pw)*.13);pointer-events:none;opacity:min(1,calc(var(--p)*3));background:linear-gradient(rgba(61,134,172,0) 0%,rgba(61,134,172,0.004) 8.3%,rgba(60,134,172,0.03) 16.7%,rgba(59,133,171,0.088) 25%,rgba(57,132,170,0.178) 33.3%,rgba(54,131,169,0.295) 41.7%,rgba(52,129,167,0.425) 50%,rgba(49,127,165,0.555) 58.3%,rgba(46,126,164,0.672) 66.7%,rgba(44,125,163,0.762) 75%,rgba(43,124,162,0.82) 83.3%,rgba(42,124,162,0.846) 91.7%,rgba(42,124,162,0.85) 100%)}
+.deep .fs{padding:0;scroll-margin-top:72px}
+@media(max-width:900px){.fin::before{height:calc(230px + var(--o)*110px)}.say{top:88px}.say p{margin:24px 0}.say small{font-size:14px}.deep{padding:335px var(--pad) 96px}}
+@media(prefers-reduced-motion:reduce){.pin,.surf{position:relative;top:0}.say,.hero .hr{opacity:1;transform:none}.sf::after,.deep::before{display:none}}

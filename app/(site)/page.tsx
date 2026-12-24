@@ -46,8 +46,8 @@ export default async function Page() {
   const contacts: [string, string | undefined][] = [['Instagram', s.instagram], ['Email', s.email && `mailto:${s.email}`], ['Telegram', s.telegram], ['WhatsApp', s.whatsapp]];
 
   return <>
-    <div className="open" id="top">
-      <header className="hero"><Img p={r.heroPhoto} w={2400} eager />
+    <div className="open roll" id="top">
+      <header className="hero pin"><Img p={r.heroPhoto} w={2400} eager />
         <nav aria-label="Головне меню"><a className="logo" href="#top"><Logo /></a>{nav('cur')}
           <button type="button" className="burg" id="burg" aria-label="Відкрити меню" aria-expanded="false"><I d="M2 7h16M2 13h16" /></button></nav>
         <div className="hr"><div><h1>{r.country},<br />{r.place}</h1><div className="dates">{r.dates.map((d) => <span key={d.label}>{d.label}</span>)}</div></div>
@@ -87,11 +87,13 @@ export default async function Page() {
       <div className="rg" tabIndex={0} aria-label="Відгуки гостей"><Go className="vid" url={r.reviewVideo} soon="Відео скоро зʼявиться"><Img p={r.reviewPhoto} w={800} /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12l9-6z" fill="currentColor" /></svg></i><span>{r.reviewVideoLabel}</span></Go>
         {r.reviews.map((v) => <blockquote key={v.author}><span className="av">{v.initials}</span><p>«{v.text}»</p><footer>{v.author}</footer></blockquote>)}</div></div></section>
 
-    <section className="pr" id="price" style={{ '--water': `url("${src(r.heroPhoto, 2000)}")` } as CSSProperties}><div className="in"><div className="top"><h2 className="lab">вартість</h2><p className="sub">{r.priceNote}</p></div>
+    <div className="roll" id="sink"><section className="pr pin" id="price" style={{ '--water': `url("${src(r.heroPhoto, 2000)}")` } as CSSProperties}><div className="in"><div className="top"><h2 className="lab">вартість</h2><p className="sub">{r.priceNote}</p></div>
       <ul className="pq" id="pq">{r.prices.map((p, i) => <li key={p.name}><header>{p.name.toUpperCase()}{p.badge && <em>{p.badge}</em>}</header><strong>{euro(p.price)}</strong><small>за особу · {r.duration}</small><p>{p.text}</p><a className={i === 1 ? 'btn s' : 'btn'} href="#form" data-room={`r${i}`}>Поїхали<i><I d={UP} /></i></a></li>)}</ul></div></section>
 
-    <section className="dive" id="dive" aria-label="Занурення"><div className="stage" id="stage"><Img p={r.finalPhoto} w={2400} /><div className="water" /><div className="glow" /><div className="say"><h2>{lines(r.finalTitle)}</h2><p>{r.finalText}</p><small>гортай — і занурюйся</small></div></div></section>
-    <section className="fs" id="form"><form noValidate id="fm">
+    <section className="fin" id="dive" style={{ padding: 0 }} aria-label="Занурення">
+      <div className="surf"><div className="sf" role="img" aria-label={r.finalPhoto.alt || 'Серферка на довгій хвилі, під нею глибина океану'} />
+        <div className="say"><h2>{lines(r.finalTitle)}</h2><p>{r.finalText}</p><small>гортай — і занурюйся</small></div></div>
+      <div className="deep"><div className="fs" id="form"><form noValidate id="fm">
       <div><h2 className="lab">залишити заявку</h2><p style={{ marginTop: 6 }}>Без оплати. Кшися відповість на вказаний контакт.</p></div>
       <div id="fn"><label className="t" htmlFor="name">Імʼя</label><input type="text" id="name" autoComplete="name" maxLength={100} placeholder="Як до вас звертатися" aria-describedby="en" /><p className="er" id="en">Напишіть, як до вас звертатися</p></div>
       <div id="fc"><label className="t" htmlFor="contact">Telegram, WhatsApp або email</label><input type="text" id="contact" maxLength={120} placeholder="@username або name@email.com" aria-describedby="ec" /><p className="er" id="ec">Вкажіть Telegram, WhatsApp або email, щоб Кшися могла відповісти</p></div>
@@ -102,7 +104,7 @@ export default async function Page() {
         {r.prices.map((p, i) => <label className="op" key={p.name}><input type="radio" name="r" id={`r${i}`} value={p.name} defaultChecked={!i} /><span>{p.name}</span><small>{euro(p.price)}</small></label>)}</div></div></fieldset>
       <p className="er" id="eg" role="alert">Не вдалося надіслати заявку. Спробуйте ще раз трохи пізніше.</p>
       <button className="btn s" id="go"><span>Так, я хочу</span></button><small style={{ fontSize: 13 }}>Надсилаючи заявку, ви погоджуєтесь на обробку контактних даних.</small></form>
-      <div className="ok" role="status" tabIndex={-1} id="ok"><h2>Ти вже майже в океані.</h2><p>Заявку надіслано. Кшися відповість на вказаний контакт.</p></div></section>
+      <div className="ok" role="status" tabIndex={-1} id="ok"><h2>Ти вже майже в океані.</h2><p>Заявку надіслано. Кшися відповість на вказаний контакт.</p></div></div></div></section></div>
 
     <section className="fa" id="faq"><div className="in"><div className="l"><h2 className="lab">поширені запитання</h2><p>Не знайшли відповідь? Напишіть нам — <a href="#form" style={{ textDecoration: 'underline' }}>форма вище</a>.</p></div>
       <div id="fq">{faq.map((f, i) => <div className="fq" key={f.question}><button type="button" aria-expanded={!i} aria-controls={`q${i}`}>{f.question}<I d={PLUS} /></button><div className={i ? 'fold' : 'fold on'} id={`q${i}`}><div><p style={{ whiteSpace: 'pre-line' }}>{f.answer}</p></div></div></div>)}</div></div></section>
