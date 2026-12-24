@@ -83,16 +83,19 @@ export default async function Page() {
       <div className="hg" id="hg">{r.house.map((p, i) => <button type="button" key={i} aria-label={`Збільшити: ${p.alt || 'фото дачі'}`}><img loading="lazy" src={src(p, i ? 800 : 1300)} data-full={src(p, 1800)} alt={p.alt || ''} /></button>)}</div><p className="hn">{r.houseNote}</p></div></section>
     <dialog id="lb" aria-label="Фото дачі"><button type="button" id="lx" aria-label="Закрити"><I d={X} /></button><button type="button" id="lp" aria-label="Попереднє фото"><I d={PREV} /></button><figure><img alt="" /><figcaption id="lc" aria-live="polite" /></figure><button type="button" id="ln" aria-label="Наступне фото"><I d={NEXT} /></button></dialog>
 
+    <section id="way"><div className="in"><div className="top" style={{ alignItems: 'flex-start' }}><h2 className="lab">як дістатися</h2><p className="sub">{r.wayNote}</p></div>
+      <div className="wg" id="wg">{r.routes.map((w, i) => <article key={w.title}><button type="button" aria-expanded="false" aria-controls={`w${i}`}><span className="ic"><I box={24} d="m3 12 18-8-6 17-3.5-7z M11.500 14 21 4" /></span><span className="nm"><h3>{w.title}</h3><small>{w.note}</small></span><span className="mo"><I d={DOWN} /></span></button><div className="fold" id={`w${i}`}><div><p>{(w.steps || []).map((x) => '· ' + x).join('\n')}</p></div></div></article>)}</div>
+      <div className="chips">{r.links.map((l) => <Go key={l.title} url={l.url} soon="Посилання скоро зʼявиться">{l.title}</Go>)}</div></div></section>
     <section className="rev" id="reviews"><div className="in"><div className="top"><h2 className="lab">відгуки</h2><Go className="lk" url={s.instagram}>Більше в Instagram<i><I d={UP} /></i></Go></div>
       <div className="rg" tabIndex={0} aria-label="Відгуки гостей"><Go className="vid" url={r.reviewVideo} soon="Відео скоро зʼявиться"><Img p={r.reviewPhoto} w={800} /><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12l9-6z" fill="currentColor" /></svg></i><span>{r.reviewVideoLabel}</span></Go>
         {r.reviews.map((v) => <blockquote key={v.author}><span className="av">{v.initials}</span><p>«{v.text}»</p><footer>{v.author}</footer></blockquote>)}</div></div></section>
 
-    <div className="roll" id="sink"><section className="pr pin" id="price" style={{ '--water': `url("${src(r.heroPhoto, 2000)}")` } as CSSProperties}><div className="in"><div className="top"><h2 className="lab">вартість</h2><p className="sub">{r.priceNote}</p></div>
+    <div className="roll" id="sink"><section className="pr pin" id="price"><div className="in"><div className="top"><h2 className="lab">вартість</h2><p className="sub">{r.priceNote}</p></div>
       <ul className="pq" id="pq">{r.prices.map((p, i) => <li key={p.name}><header>{p.name.toUpperCase()}{p.badge && <em>{p.badge}</em>}</header><strong>{euro(p.price)}</strong><small>за особу · {r.duration}</small><p>{p.text}</p><a className={i === 1 ? 'btn s' : 'btn'} href="#form" data-room={`r${i}`}>Поїхали<i><I d={UP} /></i></a></li>)}</ul></div></section>
 
     <section className="fin" id="dive" style={{ padding: 0 }} aria-label="Занурення">
       <div className="surf"><div className="sf" role="img" aria-label={r.finalPhoto.alt || 'Серферка на довгій хвилі, під нею глибина океану'} />
-        <div className="say"><h2>{lines(r.finalTitle)}</h2><p>{r.finalText}</p><small>гортай — і занурюйся</small></div></div>
+        <div className="say"><h2>{lines(r.finalTitle)}</h2><p>{r.finalText}</p></div></div>
       <div className="deep"><div className="fs" id="form"><form noValidate id="fm">
       <div><h2 className="lab">залишити заявку</h2><p style={{ marginTop: 6 }}>Без оплати. Кшися відповість на вказаний контакт.</p></div>
       <div id="fn"><label className="t" htmlFor="name">Імʼя</label><input type="text" id="name" autoComplete="name" maxLength={100} placeholder="Як до вас звертатися" aria-describedby="en" /><p className="er" id="en">Напишіть, як до вас звертатися</p></div>
@@ -108,9 +111,6 @@ export default async function Page() {
 
     <section className="fa" id="faq"><div className="in"><div className="l"><h2 className="lab">поширені запитання</h2><p>Не знайшли відповідь? Напишіть нам — <a href="#form" style={{ textDecoration: 'underline' }}>форма вище</a>.</p></div>
       <div id="fq">{faq.map((f, i) => <div className="fq" key={f.question}><button type="button" aria-expanded={!i} aria-controls={`q${i}`}>{f.question}<I d={PLUS} /></button><div className={i ? 'fold' : 'fold on'} id={`q${i}`}><div><p style={{ whiteSpace: 'pre-line' }}>{f.answer}</p></div></div></div>)}</div></div></section>
-    <section id="way"><div className="in"><div className="top" style={{ alignItems: 'flex-start' }}><h2 className="lab">як дістатися</h2><p style={{ maxWidth: 420, color: 'var(--mute)' }}>{r.wayNote}</p></div>
-      <div className="wg" id="wg">{r.routes.map((w, i) => <article key={w.title}><button type="button" aria-expanded="false" aria-controls={`w${i}`}><span className="ic"><I box={24} d="m3 12 18-8-6 17-3.5-7z M11.500 14 21 4" /></span><span className="nm"><h3>{w.title}</h3><small>{w.note}</small></span><span className="mo"><I d={DOWN} /></span></button><div className="fold" id={`w${i}`}><div><p>{(w.steps || []).map((x) => '· ' + x).join('\n')}</p></div></div></article>)}</div>
-      <div className="chips">{r.links.map((l) => <Go key={l.title} url={l.url} soon="Посилання скоро зʼявиться">{l.title}</Go>)}</div></div></section>
     <section id="other"><div className="in"><div className="top"><h2 className="lab">інші напрямки</h2></div><div className="og">
       {r.others.map((o) => <Go key={o.title} url={o.url}><Img p={o.photo} w={1300} /><h3>{o.title}</h3><p>{o.text}</p><b style={{ fontWeight: 500 }}>{o.info}</b><span className="btn">Детальніше<i><I d={UP} /></i></span></Go>)}</div></div></section>
     <div className="mq" id="mq" aria-label={[...s.wordsTop, ...s.wordsBottom].join(', ')}><p aria-hidden="true">{row(s.wordsTop, 4)}</p><p aria-hidden="true">{row(s.wordsBottom, 20)}</p></div>
