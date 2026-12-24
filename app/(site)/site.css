@@ -167,3 +167,5 @@ dt{line-height:25px}dd{line-height:22px}
 .og>*{height:380px}.og p{font-size:16px;line-height:25px}.og .btn{width:184px;height:54px}
 .mq p+p{font-size:16px}.ft{padding-block:48px 28px}.ft .in{gap:16px}.ft .cs{flex-direction:column;gap:16px;width:100%}.ft h3,.ft small{font-size:14px;line-height:20px}.ft small{margin-top:8px}}
 .fs form>small{font-size:16px}.er{font-size:16px;line-height:22px}@media(max-width:900px){.fs form>small,.er{font-size:14px;line-height:20px}}
+/* Розклад на мобільній: більше повітря над програмою дня (Аміна, 25.12) */
+@media(max-width:900px){.wd h3{margin:16px 0 12px}.wd ol{margin-top:36px}}
