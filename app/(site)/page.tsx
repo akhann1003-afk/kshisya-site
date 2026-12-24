@@ -47,7 +47,7 @@ export default async function Page() {
 
   return <>
     <div className="open roll" id="top">
-      <header className="hero pin"><Img p={r.heroPhoto} w={2400} eager />
+      <header className="hero pin" id="hero" data-video={r.heroVideo ? '' : undefined}><Img p={r.heroPhoto} w={2400} eager />
         <nav aria-label="Головне меню"><a className="logo" href="#top"><Logo /></a>{nav('cur')}
           <button type="button" className="burg" id="burg" aria-label="Відкрити меню" aria-expanded="false"><I d="M2 7h16M2 13h16" /></button></nav>
         <div className="hr"><div><h1>{r.country},<br />{r.place}</h1><div className="dates">{r.dates.map((d) => <span key={d.label}>{d.label}</span>)}</div></div>

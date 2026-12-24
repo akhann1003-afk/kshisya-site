@@ -2,7 +2,7 @@
 export type Photo = { image?: any; localPhoto?: string; alt?: string };
 export type DateStatus = 'available' | 'few' | 'soldout';
 export type Retreat = {
-  country: string; place: string; heroText: string; heroPhoto: Photo;
+  country: string; place: string; heroText: string; heroPhoto: Photo; heroVideo: boolean;
   dates: { label: string; status: DateStatus }[];
   aboutText: string; aboutTitle: string; aboutPhoto: Photo;
   facts: { label: string; value: string }[];
@@ -34,7 +34,7 @@ const R = 'Ранкова практика OceanTherapy', O = 'Обід та с�
 export const france: Retreat = {
   country: 'Франція', place: 'Сеньосс',
   heroText: 'Серф-ретрит на французькій дачі.\nНавчання серфінгу, практики відновлення та відпочинок для душі й тіла.',
-  heroPhoto: ph('hero', 'Атлантичний океан біля Сеньосса згори'),
+  heroPhoto: ph('hero', 'Атлантичний океан біля Сеньосса згори'), heroVideo: true,
   dates: [
     { label: '30 травня – 6 червня', status: 'few' },
     { label: '6–13 червня', status: 'available' },

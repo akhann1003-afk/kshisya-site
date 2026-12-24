@@ -44,6 +44,7 @@ const retreat = defineType({
 
     str('country', 'Країна', { group: 'top', validation: need }), str('place', 'Місце', { group: 'top', validation: need }),
     txt('heroText', 'Текст на першому екрані', { group: 'top' }), img('heroPhoto', 'Фото першого екрана', { group: 'top' }),
+    defineField({ name: 'heroVideo', title: 'Відео на першому екрані', type: 'boolean', group: 'top', initialValue: true, description: 'Увімкнено: поверх фото грає відео з дрона. Вимкни, щоб лишилося тільки фото' }),
     str('aboutTitle', 'Про ретрит: велика фраза', { group: 'top' }), txt('aboutText', 'Про ретрит: текст', { group: 'top', rows: 5 }), img('aboutPhoto', 'Про ретрит: фото', { group: 'top' }),
     list('facts', 'Факти', 'fact', [str('label', 'Назва', { validation: need }), str('value', 'Значення', { validation: need })], { select: { title: 'label', subtitle: 'value' } }, { group: 'top', description: 'Локація, дати, тривалість і вартість додаються самі' }),
     txt('quote', 'Цитата', { group: 'top', rows: 2 }), txt('quoteText', 'Текст під цитатою', { group: 'top' }),

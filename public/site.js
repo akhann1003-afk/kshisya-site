@@ -29,6 +29,10 @@ $('pq').onclick=e=>{const a=e.target.closest('[data-room]');if(a){const r=$(a.da
 // маршрути й FAQ
 const fold=root=>root.addEventListener('click',e=>{const b=e.target.closest('[aria-controls]');if(!b||!root.contains(b))return;const o=b.getAttribute('aria-expanded')!=='true';root.querySelectorAll('[aria-controls]').forEach(x=>{const y=x===b&&o;x.setAttribute('aria-expanded',y);$(x.getAttribute('aria-controls')).classList.toggle('on',y);})});fold($('wg'));fold($('fq'));
 // занурення
+// Відео першого екрана. Без руху або з економією трафіку лишається фото
+const hr=$('hero');if('video' in hr.dataset&&!calm&&!navigator.connection?.saveData){const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';
+v.src=matchMedia('(max-aspect-ratio:3/4)').matches?'/video/hero-m.mp4':'/video/hero.mp4';v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.addEventListener('error',()=>v.remove());
+const go=()=>{hr.querySelector(':scope>img').after(v);let vis=true;const run=()=>{if(vis&&!document.hidden)v.play().catch(()=>{});else v.pause()};new IntersectionObserver(e=>{vis=e.at(-1).isIntersecting;run()}).observe(hr);document.addEventListener('visibilitychange',run)};document.readyState==='complete'?go():addEventListener('load',go,{once:true})}
 const dv=$('dive'),rolls=[[$('top'),$('about')]];
 for(const e of document.querySelectorAll('.pin'))new ResizeObserver(()=>e.style.setProperty('--h',e.offsetHeight+'px')).observe(e);
 const cl=v=>Math.min(1,Math.max(0,v)).toFixed(3);let tick=0;
