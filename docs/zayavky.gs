@@ -12,12 +12,12 @@ function doPost(e) {
   try {
     const book = SpreadsheetApp.getActive();
     const sheet = book.getSheetByName('Заявки') || book.insertSheet('Заявки');
-    if (!sheet.getLastRow()) sheet.appendRow(['Коли', 'Імʼя', 'Контакт', 'Дати', 'Проживання', 'Сторінка']);
+    if (!sheet.getLastRow()) sheet.appendRow(['Коли', 'Імʼя', 'Пошта', 'Телефон', 'Месенджер', 'Дати', 'Проживання', 'Сторінка']);
     const row = sheet.getLastRow() + 1;
-    const values = [Utilities.formatDate(new Date(), 'Europe/Kyiv', 'dd.MM.yyyy HH:mm'), d.name, d.contact, d.date, d.room, d.page].map((v) => String(v || ''));
-    sheet.getRange(row, 1, 1, 6).setNumberFormat('@').setValues([values]); // текст, не формули
+    const values = [Utilities.formatDate(new Date(), 'Europe/Kyiv', 'dd.MM.yyyy HH:mm'), d.name, d.email, d.phone, d.messenger, d.date, d.room, d.page].map((v) => String(v || ''));
+    sheet.getRange(row, 1, 1, 8).setNumberFormat('@').setValues([values]); // текст, не формули
   } finally { lock.releaseLock(); }
   const to = p.getProperty('EMAIL');
-  if (to) try { MailApp.sendEmail(to, 'Нова заявка: ' + String(d.name).replace(/\s+/g, ' '), [d.name, d.contact, d.date, d.room, d.page].join('\n')); } catch (err) { console.error(err); } // заявка вже в таблиці
+  if (to) try { MailApp.sendEmail(to, 'Нова заявка: ' + String(d.name).replace(/\s+/g, ' '), [d.name, d.email, [d.phone, d.messenger].filter(Boolean).join(' · '), d.date, d.room, d.page].filter(Boolean).join('\n')); } catch (err) { console.error(err); } // заявка вже в таблиці
   return out({ ok: true });
 }

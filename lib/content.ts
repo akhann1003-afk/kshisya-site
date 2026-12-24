@@ -4,10 +4,9 @@ export type DateStatus = 'available' | 'few' | 'soldout';
 export type Retreat = {
   country: string; place: string; heroText: string; heroPhoto: Photo; heroVideo: boolean;
   dates: { label: string; status: DateStatus }[];
-  aboutText: string; aboutTitle: string; aboutPhoto: Photo;
+  aboutText: string; aboutTitle: string; aboutPhoto: Photo; aboutVideo: boolean;
   facts: { label: string; value: string }[];
-  quote: string; quoteText: string;
-  scheduleMode: 'photo' | 'ocean'; scheduleNote: string; oceanPhoto: Photo;
+  quote: string; quoteText: string; scheduleNote: string;
   days: { title: string; subtitle: string; items: string[]; photo: Photo }[];
   coaches: { name: string; role: string; photo: Photo }[];
   vibe: { title: string; text: string; photo: Photo }[];
@@ -42,7 +41,7 @@ export const france: Retreat = {
   ],
   aboutText: 'The OceanTherapy Method — сім днів серфінгу, відновлення та якісного часу для себе.\nАвторський метод поєднує навчання серфінгу з практиками роботи з тілом, диханням та увагою, спрямованими на відновлення ментального й фізичного благополуччя.',
   aboutTitle: 'Тиждень серфінгу в Атлантиці та відпочинку на французькій дачі',
-  aboutPhoto: ph('intro', 'Група практикує біля басейну французької дачі'),
+  aboutPhoto: ph('intro', 'Група практикує біля басейну французької дачі'), aboutVideo: true,
   facts: [
     { label: 'Формат', value: 'Adults only' },
     { label: 'Рівень серфінгу', value: 'початківці й досвідчені' },
@@ -50,9 +49,7 @@ export const france: Retreat = {
   ],
   quote: 'Ти — найголовніше, що в тебе є.\nТвій стан — найцінніше, що в тебе є.',
   quoteText: 'Дозволь собі час для себе. Для справжнього відпочинку, нових емоцій та оздоровлення.',
-  scheduleMode: 'photo',
   scheduleNote: 'Послідовність занять може змінюватися залежно від океанічних та погодних умов.',
-  oceanPhoto: ph('ocean'),
   days: [
     { title: 'Welcome', subtitle: 'Знайомство', items: ['Зустріч і трансфер до дачі', 'Розміщення та відпочинок', 'Вітальна вечеря, знайомство з командою та учасниками'], photo: ph('d1') },
     { title: 'Connection', subtitle: 'Перший контакт', items: [R, B, S, O, P, 'Практика ментального відновлення та письмо', 'Прогулянка на захід сонця, вечеря'], photo: ph('d2') },

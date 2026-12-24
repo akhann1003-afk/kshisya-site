@@ -29,24 +29,27 @@ $('pq').onclick=e=>{const a=e.target.closest('[data-room]');if(a){const r=$(a.da
 // маршрути й FAQ
 const fold=root=>root.addEventListener('click',e=>{const b=e.target.closest('[aria-controls]');if(!b||!root.contains(b))return;const o=b.getAttribute('aria-expanded')!=='true';root.querySelectorAll('[aria-controls]').forEach(x=>{const y=x===b&&o;x.setAttribute('aria-expanded',y);$(x.getAttribute('aria-controls')).classList.toggle('on',y);})});fold($('wg'));fold($('fq'));
 // занурення
-// Відео першого екрана. Без руху або з економією трафіку лишається фото
-const hr=$('hero');if('video' in hr.dataset&&!calm&&!navigator.connection?.saveData){const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';
-v.src=matchMedia('(max-aspect-ratio:3/4)').matches?'/video/hero-m.mp4':'/video/hero.mp4';v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.addEventListener('error',()=>v.remove());
-const go=()=>{hr.querySelector(':scope>img').after(v);let vis=true;const run=()=>{if(vis&&!document.hidden)v.play().catch(()=>{});else v.pause()};new IntersectionObserver(e=>{vis=e.at(-1).isIntersecting;run()}).observe(hr);document.addEventListener('visibilitychange',run)};document.readyState==='complete'?go():addEventListener('load',go,{once:true})}
+// Відео: фото видно, доки воно не почне грати. Без руху або з економією трафіку лишається фото
+const film=(host,file,near)=>{if(!host||!('video' in host.dataset)||calm||navigator.connection?.saveData)return;const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.addEventListener('error',()=>v.remove());
+let vis=false;const run=()=>{if(vis&&!document.hidden)v.play().catch(()=>{});else v.pause()};
+const go=()=>{v.src=file;host.querySelector(':scope>img').after(v);new IntersectionObserver(e=>{vis=e.at(-1).isIntersecting;run()}).observe(host);document.addEventListener('visibilitychange',run)};
+const start=()=>near?new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();go()}},{rootMargin:near}).observe(host):go();document.readyState==='complete'?start():addEventListener('load',start,{once:true})};
+film($('hero'),matchMedia('(max-aspect-ratio:3/4)').matches?'/video/hero-m.mp4':'/video/hero.mp4');film($('av'),'/video/about.mp4','300px');
 const dv=$('dive'),rolls=[[$('top'),$('about')]];
 for(const e of document.querySelectorAll('.pin'))new ResizeObserver(()=>e.style.setProperty('--h',e.offsetHeight+'px')).observe(e);
 const cl=v=>Math.min(1,Math.max(0,v)).toFixed(3);let tick=0;
 const dive=()=>{tick=0;const vh=innerHeight;for(const [w,n] of rolls)w.style.setProperty('--o',cl((vh-n.getBoundingClientRect().top)/(vh*.6)));const r=dv.getBoundingClientRect();dv.style.setProperty('--p',cl(-r.top/(vh*.7)))};
 const ask=()=>{if(!tick)tick=requestAnimationFrame(dive)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);dive();
 // форма
-const nm=$('name'),ct=$('contact'),okc=v=>/^@\w{3,}$/.test(v)||/^\S+@\S+\.\S+$/.test(v)||/^\+?[\d\s()-]{9,}$/.test(v);const chk=(b,i,t)=>{$(b).classList.toggle('bad',!t);i.setAttribute('aria-invalid',!t);return t};
-nm.oninput=()=>$('fn').classList.contains('bad')&&chk('fn',nm,nm.value.trim());ct.oninput=()=>$('fc').classList.contains('bad')&&chk('fc',ct,okc(ct.value.trim()));
+const nm=$('name'),em=$('email'),ph=$('phone'),okE=v=>/^\S+@\S+\.\S+$/.test(v),okP=v=>/^\+?[\d\s()-]{9,}$/.test(v);const chk=(b,i,t)=>{$(b).classList.toggle('bad',!t);i.setAttribute('aria-invalid',!t);return t};
+const ce=()=>{const e=em.value.trim(),p=ph.value.trim();return chk('fc',em,e?okE(e):!!p)},cp=()=>{const p=ph.value.trim();return chk('fp',ph,!p||okP(p))};
+nm.oninput=()=>$('fn').classList.contains('bad')&&chk('fn',nm,nm.value.trim());em.oninput=()=>$('fc').classList.contains('bad')&&ce();ph.oninput=()=>{$('fp').classList.contains('bad')&&cp();$('fc').classList.contains('bad')&&ce()};
 const drop=(b,o,l,other)=>{const set=v=>{$(b).setAttribute('aria-expanded',v);$(o).classList.toggle('on',v)};$(b).onclick=()=>{const v=$(b).getAttribute('aria-expanded')!=='true';if(v)other()(false);set(v)};$(o).addEventListener('change',e=>{$(l).textContent=e.target.value});$(o).addEventListener('click',e=>{if(e.target.type==='radio'&&e.detail)set(false)});$(b).parentElement.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);$(b).focus()}});return set};
 const so=drop('sb','so','sv',()=>ro),ro=drop('rb','ro','rl',()=>so);
 const sv0=$('sv').textContent,rl0=$('rl').textContent;
-$('fm').onsubmit=async e=>{e.preventDefault();const a=chk('fn',nm,nm.value.trim()),b=chk('fc',ct,okc(ct.value.trim()));if(!a||!b)return(a?ct:nm).focus();
+$('fm').onsubmit=async e=>{e.preventDefault();const a=chk('fn',nm,nm.value.trim()),b=ce(),c=cp();if(!a||!b||!c)return(a?b?ph:em:nm).focus();
 const g=$('go'),t=g.firstElementChild,pick=n=>document.querySelector(`#fm [name=${n}]:checked`)?.value||'';g.disabled=true;t.textContent='Надсилаємо…';$('eg').classList.remove('on');
-let ok=false;try{const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:nm.value,contact:ct.value,date:pick('d'),room:pick('r'),website:$('website').value})});ok=r.ok}catch{}
+let ok=false;try{const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:nm.value,email:em.value,phone:ph.value,messenger:pick('m'),date:pick('d'),room:pick('r'),website:$('website').value})});ok=r.ok}catch{}
 g.disabled=false;t.textContent='Так, я хочу';if(!ok)return $('eg').classList.add('on');
 $('fm').reset();$('sv').textContent=sv0;$('rl').textContent=rl0;$('form').classList.add('sent');$('ok').focus({preventScroll:true});$('form').scrollIntoView({behavior:calm?'auto':'smooth'})};
 // меню, тости, перемикач

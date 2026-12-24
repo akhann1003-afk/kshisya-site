@@ -46,15 +46,15 @@ const retreat = defineType({
     txt('heroText', 'Текст на першому екрані', { group: 'top' }), img('heroPhoto', 'Фото першого екрана', { group: 'top' }),
     defineField({ name: 'heroVideo', title: 'Відео на першому екрані', type: 'boolean', group: 'top', initialValue: true, description: 'Увімкнено: поверх фото грає відео з дрона. Вимкни, щоб лишилося тільки фото' }),
     str('aboutTitle', 'Про ретрит: велика фраза', { group: 'top' }), txt('aboutText', 'Про ретрит: текст', { group: 'top', rows: 5 }), img('aboutPhoto', 'Про ретрит: фото', { group: 'top' }),
+    defineField({ name: 'aboutVideo', title: 'Відео у «Про ретрит»', type: 'boolean', group: 'top', initialValue: true, description: 'Увімкнено: замість фото грає вертикальне відео тижня. Вимкни, щоб лишилося тільки фото' }),
     list('facts', 'Факти', 'fact', [str('label', 'Назва', { validation: need }), str('value', 'Значення', { validation: need })], { select: { title: 'label', subtitle: 'value' } }, { group: 'top', description: 'Локація, дати, тривалість і вартість додаються самі' }),
     txt('quote', 'Цитата', { group: 'top', rows: 2 }), txt('quoteText', 'Текст під цитатою', { group: 'top' }),
 
-    str('scheduleMode', 'Фото в розкладі', { group: 'week', options: { layout: 'radio', list: [{ title: 'Окреме фото на кожен день', value: 'photo' }, { title: 'Лише океан', value: 'ocean' }] } }),
     list('days', 'Дні', 'day', [
       str('title', 'Назва дня', { validation: need }), str('subtitle', 'Підзаголовок'),
       defineField({ name: 'items', title: 'Що відбувається', type: 'array', of: [{ type: 'string' }] }), img('photo', 'Фото дня'),
     ], { select: { title: 'title', subtitle: 'subtitle', media: 'photo.image' } }, { group: 'week' }),
-    img('oceanPhoto', 'Фото океану', { group: 'week' }), str('scheduleNote', 'Примітка', { group: 'week' }),
+    str('scheduleNote', 'Примітка', { group: 'week' }),
 
     list('coaches', 'Коучі', 'coach', [str('name', 'Імʼя', { validation: need }), txt('role', 'Про коуча', { rows: 2 }), img('photo', 'Фото')], { select: { title: 'name', subtitle: 'role', media: 'photo.image' } }, { group: 'mood' }),
     list('vibe', 'Більше вайбу', 'vibeItem', [str('title', 'Назва', { validation: need }), str('text', 'Підпис'), img('photo', 'Фото')], { select: { title: 'title', subtitle: 'text', media: 'photo.image' } }, { group: 'mood' }),
@@ -72,7 +72,7 @@ const retreat = defineType({
     list('others', 'Інші напрямки', 'other', [str('title', 'Назва', { validation: need }), str('text', 'Речення'), str('info', 'Дати й ціна'), link('url', 'Адреса сторінки'), img('photo', 'Фото')], { select: { title: 'title', subtitle: 'info', media: 'photo.image' } }, { group: 'end' }),
   ],
   initialValue: () => ({
-    ...france, heroPhoto: ph(france.heroPhoto), aboutPhoto: ph(france.aboutPhoto), oceanPhoto: ph(france.oceanPhoto), reviewPhoto: ph(france.reviewPhoto), finalPhoto: ph(france.finalPhoto),
+    ...france, heroPhoto: ph(france.heroPhoto), aboutPhoto: ph(france.aboutPhoto), reviewPhoto: ph(france.reviewPhoto), finalPhoto: ph(france.finalPhoto),
     dates: keyed(france.dates, 'date'), prices: keyed(france.prices, 'price'), facts: keyed(france.facts, 'fact'), days: keyed(france.days, 'day'), coaches: keyed(france.coaches, 'coach'),
     vibe: keyed(france.vibe, 'vibeItem'), house: keyed(france.house, 'photo'), reviews: keyed(france.reviews, 'review'), faq: keyed(france.faq, 'faqItem'), routes: keyed(france.routes, 'route'),
     links: keyed(france.links, 'usefulLink'), others: keyed(france.others, 'other'),
