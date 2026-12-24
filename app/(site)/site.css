@@ -122,3 +122,4 @@ dialog button{display:grid;place-items:center;width:48px;height:48px;min-height:
 #way{padding-block:28px 80px}#way article{color:var(--ink)}#way .chips>*{color:var(--ink)}#way .sub{max-width:470px;font-size:inherit;line-height:inherit}
 .rev{background:var(--page);color:var(--ink)}.rev .lk{color:var(--mute)}.tg div{border-radius:16px}
 @media(max-width:900px){#way{padding-block:8px 64px}}
+.rev .vid{color:#fff}.rev .vid svg{color:var(--ink)}
