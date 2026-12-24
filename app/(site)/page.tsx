@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { CSSProperties, ReactNode } from 'react';
-import { euro, getPage, src } from '@/lib/data';
+import { focus, euro, getPage, src } from '@/lib/data';
 import type { Photo } from '@/lib/content';
 
 export const revalidate = 60;
@@ -21,7 +21,7 @@ const I = ({ d, box = 20 }: { d: string; box?: number }) => <svg viewBox={`0 0 $
 const UP = 'M5 15 15 5M7 5h8v8', DOWN = 'm5 8 5 5 5-5', NEXT = 'M3 10h14M12 5l5 5-5 5', PREV = 'M17 10H3M8 5l-5 5 5 5', X = 'm4 4 12 12M16 4 4 16', PLUS = 'M10 4v12M4 10h12', PLANE = 'M5.58 14.42 2.4 12.83l1.59-1.59h2.39L9.16 8.46 2 6.07l2.39-2.38 7.55 1.98 3.18-3.18c.66-.66 1.73-.66 2.39 0s.66 1.73 0 2.39l-3.18 3.18 1.98 7.55L13.93 18l-2.39-7.16-2.78 2.78v2.39L7.17 17.6Z';
 const lines = (t: string) => t.split('\n').flatMap((x, i) => (i ? [<br key={i} />, x] : [x]));
 const Img = ({ p, w, eager, style }: { p: Photo; w: number; eager?: boolean; style?: CSSProperties }) =>
-  <img src={src(p, w)} alt={p?.alt || ''} loading={eager ? undefined : 'lazy'} style={style} />;
+  <img src={src(p, w)} alt={p?.alt || ''} loading={eager ? undefined : 'lazy'} style={{ ...focus(p), ...style }} />;
 // Немає адреси — кнопка чесно каже, що ще не готово
 const Go = ({ url, soon = '', className, children }: { url?: string; soon?: string; className?: string; children: ReactNode }) =>
   url ? <a className={className} href={url} {...(/^https?:/.test(url) ? { target: '_blank', rel: 'noopener' } : {})}>{children}</a>
@@ -67,7 +67,7 @@ export default async function Page() {
     <div className="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню"><header><div className="logo"><Logo /></div><button type="button" className="burg" style={{ display: 'grid' }} id="shut" aria-label="Закрити меню"><I d={X} /></button></header>
       {nav()}<p>Instagram · Telegram · WhatsApp · Email</p></div>
 
-    <section className="wk" id="week"><div className="ph" id="ph">{r.days.map((d, i) => <img key={i} className={i === start ? 'on' : undefined} src={src(d.photo, 2000)} alt="" loading="lazy" />)}</div>
+    <section className="wk" id="week"><div className="ph" id="ph">{r.days.map((d, i) => <img key={i} className={i === start ? 'on' : undefined} src={src(d.photo, 2000)} alt="" loading="lazy" style={focus(d.photo)} />)}</div>
       <div className="wi"><div className="wl"><h2 className="lab">розклад тижня</h2><div className="tabs" id="tabs" role="tablist" aria-label="Дні тижня">
         {r.days.map((d, i) => <button type="button" key={i} role="tab" id={`tab${i}`} aria-controls={`day${i}`} aria-selected={i === start} tabIndex={i === start ? 0 : -1}>{d.title}</button>)}</div></div>
         <div className="wd" id="wd">{r.days.map((d, i) => <div key={i} role="tabpanel" id={`day${i}`} aria-labelledby={`tab${i}`} hidden={i !== start}><p className="lab">{ORD[i] || i + 1} день</p><h3>{d.title}</h3><p className="sub">{d.subtitle}</p><ol>{(d.items || []).map((x, j) => <li key={j}>{x}</li>)}</ol><small>{r.scheduleNote}</small></div>)}</div></div></section>
@@ -80,7 +80,7 @@ export default async function Page() {
       <div className="vc"><div className="bar"><i id="vb" /></div><div className="ar"><button type="button" id="vl" aria-label="Назад"><I d={PREV} /></button><button type="button" id="vr" aria-label="Далі"><I d={NEXT} /></button></div></div></section>
 
     <section id="house"><div className="in"><div className="top"><h2 className="lab">французька дача</h2><Go className="lk" url={r.houseVideo} soon="Відео-тур скоро зʼявиться">Відео-тур дачею<i><I d={UP} /></i></Go></div>
-      <div className="hg" id="hg">{r.house.map((p, i) => <button type="button" key={i} aria-label={`Збільшити: ${p.alt || 'фото дачі'}`}><img loading="lazy" src={src(p, i ? 800 : 1300)} data-full={src(p, 1800)} alt={p.alt || ''} /></button>)}</div><p className="hn">{r.houseNote}</p></div></section>
+      <div className="hg" id="hg">{r.house.map((p, i) => <button type="button" key={i} aria-label={`Збільшити: ${p.alt || 'фото дачі'}`}><img loading="lazy" src={src(p, i ? 800 : 1300)} data-full={src(p, 1800)} alt={p.alt || ''} style={focus(p)} /></button>)}</div><p className="hn">{r.houseNote}</p></div></section>
     <dialog id="lb" aria-label="Фото дачі"><button type="button" id="lx" aria-label="Закрити"><I d={X} /></button><button type="button" id="lp" aria-label="Попереднє фото"><I d={PREV} /></button><figure><img alt="" /><figcaption id="lc" aria-live="polite" /></figure><button type="button" id="ln" aria-label="Наступне фото"><I d={NEXT} /></button></dialog>
 
     <section id="way"><div className="in"><div className="top" style={{ alignItems: 'flex-start' }}><h2 className="lab">як дістатися</h2><p className="sub">{r.wayNote}</p></div>

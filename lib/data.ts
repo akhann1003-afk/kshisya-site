@@ -23,4 +23,6 @@ export async function getPage(): Promise<{ r: Retreat; s: Settings }> {
 
 export const src = (p: Photo | undefined, w: number) =>
   p?.image?.asset && builder ? builder.image(p.image).width(w).fit('max').auto('format').quality(80).url() : p?.localPhoto || '/img/ocean.jpg';
+// Точка, яку поставили в адмінці на фото, лишається в кадрі
+export const focus = (p: Photo | undefined) => { const h = p?.image?.hotspot; return h ? { objectPosition: `${Math.round(h.x * 100)}% ${Math.round(h.y * 100)}%` } : undefined; };
 export const euro = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0')} €`;

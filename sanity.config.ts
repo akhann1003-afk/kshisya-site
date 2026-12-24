@@ -12,6 +12,7 @@ export default defineConfig({
   ],
   schema: { types },
   document: {
+    productionUrl: async () => 'https://kshisya-site.vercel.app',
     singletons: [
       defineSingleton({ documentId: 'france', schemaType: 'retreat', title: 'Франція · Сеньосс' }),
       defineSingleton({ documentId: 'settings', schemaType: 'settings', title: 'Контакти й реквізити' }),
