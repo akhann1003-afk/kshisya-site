@@ -13,7 +13,11 @@ vs.onpointerdown=e=>{if(e.pointerType==='mouse')dg=[e.clientX,vs.scrollLeft]};ad
 new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.2}).observe(vs);if(!calm)requestAnimationFrame(drift);
 // розклад
 const tb=[...$('tabs').children],pn=[...$('wd').children],pi=[...$('ph').children];let day=tb.findIndex(b=>b.getAttribute('aria-selected')==='true'),tm;
-const show=n=>{day=n;tb.forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});if(pi.length>1)pi.forEach((p,i)=>p.classList.toggle('on',i===n));const t=$('tabs');if(t.scrollWidth>t.clientWidth)t.scrollTo({left:tb[n].offsetLeft-t.offsetLeft-44,behavior:calm?'auto':'smooth'});$('wd').classList.add('out');clearTimeout(tm);tm=setTimeout(()=>{pn.forEach((p,i)=>{p.hidden=i!==n});$('wd').classList.remove('out')},calm?0:250)};
+// Нове фото зʼявляється лише коли завантажилось, доти видно попереднє
+let want;const photo=n=>{if(pi.length<2)return;want=n;const p=pi[n],go=()=>{if(want===n)pi.forEach((x,i)=>x.classList.toggle('on',i===n))};p.loading='eager';if(p.complete&&p.naturalWidth)return go();p.addEventListener('load',go,{once:true});if(p.complete&&p.currentSrc)p.src=p.getAttribute('src')};
+pi.forEach(p=>{let k=0;p.addEventListener('error',()=>{if(k++<3)setTimeout(()=>{p.src=p.getAttribute('src')},1500*k)})});
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();pi.forEach(p=>{p.loading='eager'});if(day>=0)photo(day)}},{rootMargin:'1500px'}).observe($('ph'));
+const show=n=>{day=n;tb.forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});photo(n);const t=$('tabs');if(t.scrollWidth>t.clientWidth)t.scrollTo({left:tb[n].offsetLeft-t.offsetLeft-44,behavior:calm?'auto':'smooth'});$('wd').classList.add('out');clearTimeout(tm);tm=setTimeout(()=>{pn.forEach((p,i)=>{p.hidden=i!==n});$('wd').classList.remove('out')},calm?0:250)};
 tb.forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const n=(i+k+tb.length)%tb.length;show(n);tb[n].focus({preventScroll:true})}}});
 // дача
 const lb=$('lb'),hp=[...$('hg').querySelectorAll('img')],li=lb.querySelector('img');let ln=0,tx=null;

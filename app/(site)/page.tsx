@@ -54,7 +54,7 @@ export default async function Page() {
           <div className="hb"><p>{lines(r.heroText)}</p><a className="btn s" href="#form">Поїхали<i><I d={UP} /></i></a></div></div>
       </header>
       <section className="intro" id="about"><div className="in">
-        <div className="il"><div><h2 className="lab" style={{ fontSize: 15 }}>про ретрит</h2><p>{r.aboutText}</p></div><h2 className="rv">{r.aboutTitle}</h2></div>
+        <div className="il"><div><h2 className="lab">про ретрит</h2><p>{r.aboutText}</p></div><h2 className="rv">{r.aboutTitle}</h2></div>
         <figure><Img p={r.aboutPhoto} w={1000} /></figure>
         <div className="card"><dl>
           <div><dt>Локація</dt><dd>{r.country}, {r.place}</dd></div>
@@ -70,7 +70,7 @@ export default async function Page() {
     <section className={r.scheduleMode === 'ocean' ? 'wk ocean' : 'wk'} id="week"><div className="ph" id="ph">{r.scheduleMode === 'ocean' ? <img className="on" src={src(r.oceanPhoto, 2000)} alt="" style={{ objectPosition: '30% 75%' }} /> : r.days.map((d, i) => <img key={i} className={i === start ? 'on' : undefined} src={src(d.photo, 2000)} alt="" loading="lazy" />)}</div>
       <div className="wi"><div className="wl"><h2 className="lab">розклад тижня</h2><div className="tabs" id="tabs" role="tablist" aria-label="Дні тижня">
         {r.days.map((d, i) => <button type="button" key={i} role="tab" id={`tab${i}`} aria-controls={`day${i}`} aria-selected={i === start} tabIndex={i === start ? 0 : -1}>{d.title}</button>)}</div></div>
-        <div className="wd" id="wd">{r.days.map((d, i) => <div key={i} role="tabpanel" id={`day${i}`} aria-labelledby={`tab${i}`} hidden={i !== start}><p>{ORD[i] || i + 1} день</p><h3>{d.title}</h3><p className="sub">{d.subtitle}</p><ol>{(d.items || []).map((x, j) => <li key={j}>{x}</li>)}</ol><small>{r.scheduleNote}</small></div>)}</div></div></section>
+        <div className="wd" id="wd">{r.days.map((d, i) => <div key={i} role="tabpanel" id={`day${i}`} aria-labelledby={`tab${i}`} hidden={i !== start}><p className="lab">{ORD[i] || i + 1} день</p><h3>{d.title}</h3><p className="sub">{d.subtitle}</p><ol>{(d.items || []).map((x, j) => <li key={j}>{x}</li>)}</ol><small>{r.scheduleNote}</small></div>)}</div></div></section>
 
     <section className="team"><div className="in"><div className="top"><h2 className="lab">твої серф-коучі</h2><button type="button" className="tx" data-soon="">уся команда<I d={NEXT} /></button></div>
       <div className="tg">{r.coaches.map((c) => <div key={c.name}><Img p={c.photo} w={240} /><span><h3>{c.name}</h3><p>{c.role}</p></span></div>)}</div></div></section>
